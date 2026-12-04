@@ -47,12 +47,15 @@ class Navigator @Inject()() {
     case ChallengeContactDetailsPage => _ => enquiryRoutes.CheckYourAnswersController.onPageLoad()
     case DeletionOptionsPage => userAnswers => deletionOptionsRoute(userAnswers)
     case DeletionReasonPage => userAnswers => deletionReasonRoute(userAnswers)
+    case NoticeOfAlterationDatePage => userAnswers => enquiryRoutes.BandReviewReasonController.onPageLoad(NormalMode)
+    case FormalReviewPage => userAnswers => if (userAnswers.get(ScenarioResponsiblePage).contains("moreThanSixMonths")) enquiryRoutes.NoticeOfAlterationDateController.onPageLoad(NormalMode)  else enquiryRoutes.ResponsibleFromDateController.onPageLoad(NormalMode)
     case _ => _ => routes.IndexController.onPageLoad()
   }
 
 
-  private val checkRouteMap: Page => UserAnswers => Call =
-    _ => userAnswers =>
+  private val checkRouteMap: Page => UserAnswers => Call = {
+    case NoticeOfAlterationDatePage => userAnswers => enquiryRoutes.CheckYourAnswersController.onPageLoad()
+    case _ => userAnswers =>
       if (userAnswers.get(DoYouHaveATradingNamePage).exists(_.value)) {
         registrationRoutes.TradingNameController.onPageLoad(CheckMode)
       } else if (userAnswers.get(DoYouHaveASecondaryContactNumberPage).exists(_.value)) {
@@ -60,6 +63,7 @@ class Navigator @Inject()() {
       } else {
         registrationRoutes.RegistrationCheckYourAnswersController.onPageLoad()
       }
+  }
 
   def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call = mode match {
     case NormalMode =>
