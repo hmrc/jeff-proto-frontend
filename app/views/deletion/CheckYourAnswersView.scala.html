@@ -1,0 +1,348 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import controllers.deletion.routes
+@import play.api.data.Form
+@import play.api.i18n.Messages
+@import play.api.mvc.Request
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import viewmodels.govuk.all._
+@import views.html.components._
+@import models.deletion.UninhabitableDetails
+@import models.UserAnswers
+@import pages._
+@import viewmodels.checkAnswers._
+
+@this(
+  layout: templates.Layout,
+  formHelper: FormWithCSRF,
+  govukButton: GovukButton,
+  govukSummaryList: GovukSummaryList,
+)
+
+@(userAnswers: UserAnswers)(implicit request: Request[_], messages: Messages)
+
+@propertyAddress = @{
+  userAnswers.get(PropertyDetailsPage)
+    .flatMap(_.address)
+    .flatMap { address =>
+      address
+        .productIterator
+        .collectFirst {
+          case Some(value: String)
+            if value.trim.nonEmpty =>
+            value
+        }
+    }
+    .getOrElse("")
+    .split("\\r?\\n")
+    .map(_.trim)
+    .filter(_.nonEmpty)
+    .toSeq
+}
+
+@contactDetails = @{userAnswers.get(ChallengeContactDetailsPage).get}
+
+@layout(pageTitle = titleNoForm(messages("checkYourAnswers.title"))) {
+
+    <h1 class="govuk-heading-xl">@messages("checkYourAnswers.heading")</h1>
+
+  @govukSummaryList(
+    SummaryList(
+      rows = Seq(
+        SummaryListRow(
+          key = Key(content = Text(messages("checkYourAnswers.address"))),
+          value = Value(content = Text(propertyAddress.headOption.getOrElse("")))
+        ),
+        SummaryListRow(
+          key = Key(content = Text(messages("checkYourAnswers.reviewReason.changesAffected"))),
+          value = Value(content = Text(messages("scenarioReviewOptions.changesAffected"))),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "scenario",
+                  content = Text("Change"),
+                  visuallyHiddenText = Some("Change review type")
+                )
+              )
+            )
+          )
+        ),
+        DeletionOptionsSummary.row(userAnswers).get,
+        DeletionReasonSummary.row(userAnswers).get
+      )
+    )
+  )
+
+  <h2 class="govuk-heading-m govuk-!-margin-top-4">
+    Challenge details
+  </h2>
+
+  @govukSummaryList(
+    SummaryList(
+      rows = Seq(
+        UninhabitableDetailsSummary.row(userAnswers).get,
+        UninhabitablePropertyDateSummary.row(userAnswers).get,
+        LastOccupiedDateSummary.row(userAnswers).get,
+        DerelictUninhabitableDetailsPlanSummary.row(userAnswers).get,
+        PropertyHabitableSummary.row(userAnswers).get,
+        DetailsPlanPlanningApplicationSummary.row(userAnswers).get,
+        SummaryListRow(
+          key = Key(content = Text(messages("uploadEvidence.title"))),
+          value = Value(content = Text("test.pdf")),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "../deletion/authenticated/full-demolition/evidence-upload",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some(messages("uploadEvidence.title"))
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+
+  <h2 class="govuk-heading-m govuk-!-margin-top-4">
+    Contact details
+  </h2>
+
+  @govukSummaryList(
+    SummaryList(
+      rows = Seq(
+        SummaryListRow(
+          key = Key(content = Text(messages("contactDetails.firstName"))),
+          value = Value(content = Text(contactDetails.firstName)),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change first name")
+                )
+              )
+            )
+          )
+        ),
+        SummaryListRow(
+          key = Key(content = Text("Last name")),
+          value = Value(content = Text(contactDetails.lastName)),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change last name")
+                )
+              )
+            )
+          )
+        ),
+        SummaryListRow(
+          key = Key(content = Text("Email address")),
+          value = Value(content = Text(contactDetails.emailAddress)),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change email address")
+                )
+              )
+            )
+          )
+        ),
+        SummaryListRow(
+          key = Key(content = Text("Telephone number")),
+          value = Value(content = Text(contactDetails.telephoneNumber)),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change telephone number")
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+
+  <h2 class="govuk-heading-m govuk-!-margin-top-4">
+    Correspondance address
+  </h2>
+
+  @govukSummaryList(
+    SummaryList(
+      rows = Seq(
+        SummaryListRow(
+          key = Key(content = Text("Address line 1")),
+          value = Value(content = Text(contactDetails.addressLine1)),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change telephone number")
+                )
+              )
+            )
+          )
+        ),
+        SummaryListRow(
+          key = Key(content = Text("Address line 2")),
+          value = Value(content = Text(contactDetails.addressLine2.getOrElse(""))),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change telephone number")
+                )
+              )
+            )
+          )
+        ),
+        SummaryListRow(
+          key = Key(content = Text("Town or city")),
+          value = Value(content = Text(contactDetails.townOrCity)),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change telephone number")
+                )
+              )
+            )
+          )
+        ),
+        SummaryListRow(
+          key = Key(content = Text("County")),
+          value = Value(content = Text(contactDetails.county.getOrElse(""))),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change telephone number")
+                )
+              )
+            )
+          )
+        ),
+        SummaryListRow(
+          key = Key(content = Text("Postcode")),
+          value = Value(content = Text(contactDetails.postcode)),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change telephone number")
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+
+  <h2 class="govuk-heading-m govuk-!-margin-top-4">
+    Preferred contact methods
+  </h2>
+
+  @govukSummaryList(
+    SummaryList(
+      rows = Seq(
+        SummaryListRow(
+          key = Key(content = Text("Preferred contact")),
+          value = Value(content = Text(contactDetails.contactPreferences.mkString(", "))),
+          actions = Some(
+            Actions(
+              items = Seq(
+                ActionItem(
+                  href = "contact-details",
+                  content = Text(messages("site.change")),
+                  visuallyHiddenText = Some("Change preferred contact method")
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+
+  <h2 class="govuk-heading-l govuk-!-margin-top-7">
+    @messages(
+    "checkYourAnswers.send.heading"
+    )
+  </h2>
+
+    <p class="govuk-body">
+      @messages(
+      "checkYourAnswers.send.guidance"
+      )
+    </p>
+
+    <p class="govuk-body">
+
+      <a
+      class="govuk-link"
+      href="#"
+      onclick="window.print(); return false;"
+      >
+        @messages(
+        "checkYourAnswers.print"
+        )
+      </a>
+
+    </p>
+
+  @formHelper(
+    action =
+      routes.CheckYourAnswersController
+        .onSubmit()
+  ) {
+
+    @govukButton(
+      ButtonViewModel(
+        content = Text(
+          messages(
+            "checkYourAnswers.confirmAndSend"
+          )
+        )
+      )
+    )
+  }
+}

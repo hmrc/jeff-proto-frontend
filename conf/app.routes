@@ -162,7 +162,7 @@ POST       /deletion/delete/remove/continue               controllers.deletion.D
 
 GET        /deletion/authenticated/derelict/unhabitable/details                        controllers.deletion.UninhabitableDetailsController.onPageLoad(mode: Mode = NormalMode)
 POST       /deletion/authenticated/derelict/unhabitable/details                        controllers.deletion.UninhabitableDetailsController.onSubmit(mode: Mode = NormalMode)
-GET        /deletion/authenticated/derelict/unhabitable/chnageDetails                  controllers.deletion.UninhabitableDetailsController.onPageLoad(mode: Mode = CheckMode)
+GET        /deletion/authenticated/derelict/unhabitable/changeDetails                  controllers.deletion.UninhabitableDetailsController.onPageLoad(mode: Mode = CheckMode)
 POST       /deletion/authenticated/derelict/unhabitable/changeDetails                  controllers.deletion.UninhabitableDetailsController.onSubmit(mode: Mode = CheckMode)
 
 GET        /property-linking/declaration                               controllers.propertyLinking.DeclarationController.show
@@ -172,3 +172,36 @@ GET        /challenge/date-notice                  controllers.enquiry.NoticeOfA
 POST       /challenge/date-notice                  controllers.enquiry.NoticeOfAlterationDateController.onSubmit(mode: Mode = NormalMode)
 GET        /challenge/change-date-notice                        controllers.enquiry.NoticeOfAlterationDateController.onPageLoad(mode: Mode = CheckMode)
 POST       /challenge/change-date-notice                        controllers.enquiry.NoticeOfAlterationDateController.onSubmit(mode: Mode = CheckMode)
+
+GET        /deletion/authenticated/derelict/unhabitable/date                  controllers.deletion.UninhabitablePropertyDateController.onPageLoad(mode: Mode = NormalMode)
+POST       /deletion/authenticated/derelict/unhabitable/date                  controllers.deletion.UninhabitablePropertyDateController.onSubmit(mode: Mode = NormalMode)
+GET        /deletion/authenticated/derelict/unhabitable/date/change                        controllers.deletion.UninhabitablePropertyDateController.onPageLoad(mode: Mode = CheckMode)
+POST       /deletion/authenticated/derelict/unhabitable/date/change                        controllers.deletion.UninhabitablePropertyDateController.onSubmit(mode: Mode = CheckMode)
+
+GET        /deletion/authenticated/derelict/unhabitable/date-last-occupied                  controllers.deletion.LastOccupiedDateController.onPageLoad(mode: Mode = NormalMode)
+POST       /deletion/authenticated/derelict/unhabitable/date-last-occupied                  controllers.deletion.LastOccupiedDateController.onSubmit(mode: Mode = NormalMode)
+GET        /deletion/authenticated/derelict/unhabitable/date-last-occupied/change                        controllers.deletion.LastOccupiedDateController.onPageLoad(mode: Mode = CheckMode)
+POST       /deletion/authenticated/derelict/unhabitable/date-last-occupied/change                        controllers.deletion.LastOccupiedDateController.onSubmit(mode: Mode = CheckMode)
+
+GET        /deletion/authenticated/derelict/unhabitable/details-plan                        controllers.deletion.DerelictUninhabitableDetailsPlanController.onPageLoad(mode: Mode = NormalMode)
+POST       /deletion/authenticated/derelict/unhabitable/details-plan                        controllers.deletion.DerelictUninhabitableDetailsPlanController.onSubmit(mode: Mode = NormalMode)
+GET        /deletion/authenticated/derelict/unhabitable/details-plan/change                  controllers.deletion.DerelictUninhabitableDetailsPlanController.onPageLoad(mode: Mode = CheckMode)
+POST       /deletion/authenticated/derelict/unhabitable/details-plan/change                  controllers.deletion.DerelictUninhabitableDetailsPlanController.onSubmit(mode: Mode = CheckMode)
+
+GET        /deletion/authenticated/derelict/unhabitable/details-plan-planning-application                        controllers.deletion.DetailsPlanPlanningApplicationController.onPageLoad(mode: Mode = NormalMode)
+POST       /deletion/authenticated/derelict/unhabitable/details-plan-planning-application                        controllers.deletion.DetailsPlanPlanningApplicationController.onSubmit(mode: Mode = NormalMode)
+GET        /deletion/authenticated/derelict/unhabitable/details-plan-planning-application/change                  controllers.deletion.DetailsPlanPlanningApplicationController.onPageLoad(mode: Mode = CheckMode)
+POST       /deletion/authenticated/derelict/unhabitable/details-plan-planning-application/change                  controllers.deletion.DetailsPlanPlanningApplicationController.onSubmit(mode: Mode = CheckMode)
+
+GET        /deletion/authenticated/derelict/unhabitable/details-plan-habitable                        controllers.deletion.PropertyHabitableController.onPageLoad(mode: Mode = NormalMode)
+POST       /deletion/authenticated/derelict/unhabitable/details-plan-habitable                        controllers.deletion.PropertyHabitableController.onSubmit(mode: Mode = NormalMode)
+GET        /deletion/authenticated/derelict/unhabitable/details-plan-habitable/change                  controllers.deletion.PropertyHabitableController.onPageLoad(mode: Mode = CheckMode)
+POST       /deletion/authenticated/derelict/unhabitable/details-plan-habitable/change                  controllers.deletion.PropertyHabitableController.onSubmit(mode: Mode = CheckMode)
+
+GET        /deletion/authenticated/derelict/unhabitable/details-other                        controllers.deletion.OtherDetailsController.onPageLoad(mode: Mode = NormalMode)
+POST       /deletion/authenticated/derelict/unhabitable/details-other                        controllers.deletion.OtherDetailsController.onSubmit(mode: Mode = NormalMode)
+GET        /deletion/authenticated/derelict/unhabitable/details-other/change                  controllers.deletion.OtherDetailsController.onPageLoad(mode: Mode = CheckMode)
+POST       /deletion/authenticated/derelict/unhabitable/details-other/change                  controllers.deletion.OtherDetailsController.onSubmit(mode: Mode = CheckMode)
+
+GET        /deletion/check-your-answers                        controllers.deletion.CheckYourAnswersController.onPageLoad()
+POST       /deletion/check-your-answers                 controllers.deletion.CheckYourAnswersController.onSubmit()
