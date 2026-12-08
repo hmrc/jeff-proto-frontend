@@ -16,30 +16,45 @@
 
 package controllers.enquiry
 
-import controllers.actions.IdentifierAction
+import controllers.actions.{DataRequiredAction, DataRetrievalAction, IdentifierAction}
 import controllers.enquiry as enquiryRoutes
-import models.NormalMode
+import forms.mappings.SelfCertForm
+import models.{Mode, NormalMode}
+import navigation.Navigator
+import pages.{FormalReviewPage, NoticeOfAlterationDatePage, ResponsibleFromDatePage, ScenarioResponsiblePage, SelfCertPage}
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
+import repositories.SessionRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.{FrontendBaseController, FrontendController}
 import views.html.challenge.FormalReviewView
 
 import javax.inject.Inject
+import scala.concurrent.ExecutionContext
 
 class FormalReviewController @Inject()(
                                         identify: IdentifierAction,
                                         view: FormalReviewView,
-                                        mcc: MessagesControllerComponents
-                                      )
+                                        mcc: MessagesControllerComponents,
+                                       getData: DataRetrievalAction,
+                                       requireData: DataRequiredAction,
+                                       sessionRepository: SessionRepository,
+                                       navigator: Navigator,
+                                     )
 extends FrontendController(mcc) with I18nSupport{
 
   def onPageLoad(): Action[AnyContent] =
-    identify { implicit request =>
-      Ok(view())
+    (identify andThen getData andThen requireData) {
+      implicit request =>
+
+        val responsiblePeriod =
+          request.userAnswers.get(ScenarioResponsiblePage)
+
+        Ok(view(responsiblePeriod))
     }
 
   def onContinue(): Action[AnyContent] =
-    identify { implicit request =>
-      Redirect(routes.ResponsibleFromDateController.onPageLoad(NormalMode))
+    (identify andThen getData andThen requireData) {
+    implicit request =>
+      Redirect(navigator.nextPage(FormalReviewPage, NormalMode, request.userAnswers))
     }
 }

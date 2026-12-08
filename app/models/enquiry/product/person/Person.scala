@@ -21,7 +21,7 @@ import play.api.libs.json.{Json, OFormat}
 
 case class Person (
                     communications: Communications,
-                    capacity:       CodeMeaning,
+                    customerCapacity:       CodeMeaning,
 )
 
 object Person {

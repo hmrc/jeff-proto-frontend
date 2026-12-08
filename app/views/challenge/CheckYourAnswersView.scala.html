@@ -23,11 +23,13 @@
 @import play.api.mvc.Request
 @import uk.gov.hmrc.govukfrontend.views.html.components._
 @import views.html.components._
+@import viewmodels.checkAnswers.NoticeOfAlterationDateSummary
 
 @this(
 layout: templates.Layout,
 formHelper: FormWithCSRF,
-govukButton: GovukButton
+govukButton: GovukButton,
+govukSummaryList: GovukSummaryList,
 )
 
 @(
@@ -38,7 +40,8 @@ noticeAlteration: Option[String],
 responsibleFromDate: Option[LocalDate],
 bandReviewReason: Option[String],
 expectedCouncilTaxBand: Option[String],
-contactDetails: Option[ChallengeContactDetails]
+contactDetails: Option[ChallengeContactDetails],
+noticeOfAlterationDate: Option[LocalDate]
 )(implicit request: Request[_], messages: Messages)
 
 @formattedReviewReason = @{
@@ -289,28 +292,30 @@ messages("checkYourAnswers.title")
 </h2>
 
 <dl class="govuk-summary-list">
-
- @summaryRow(
- messages(
- "checkYourAnswers.responsibleFromDate"
- ),
- formattedResponsibleFromDate
- )
-
- @summaryRow(
- messages(
- "checkYourAnswers.bandReviewReason"
- ),
- bandReviewReason.getOrElse("")
- )
-
- @summaryRow(
- messages(
- "checkYourAnswers.expectedCouncilTaxBand"
- ),
- expectedCouncilTaxBand.getOrElse("")
- )
-
+  @govukSummaryList(
+  SummaryList(
+  rows =
+  (if (formattedResponsibleFromDate.nonEmpty)
+  Seq(
+  SummaryListRowViewModel(
+  key = "checkYourAnswers.responsibleFromDate",
+  value = ValueViewModel(formattedResponsibleFromDate)
+  )
+  )
+  else
+  NoticeOfAlterationDateSummary.row(noticeOfAlterationDate).toSeq) ++
+  Seq(
+  SummaryListRowViewModel(
+  key = "checkYourAnswers.bandReviewReason",
+  value = ValueViewModel(bandReviewReason.getOrElse(""))
+  ),
+  SummaryListRowViewModel(
+  key = "checkYourAnswers.expectedCouncilTaxBand",
+  value = ValueViewModel(expectedCouncilTaxBand.getOrElse(""))
+  )
+  )
+  )
+  )
 </dl>
 
 <h2 class="govuk-heading-l">

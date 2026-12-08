@@ -167,3 +167,8 @@ POST       /deletion/authenticated/derelict/unhabitable/changeDetails           
 
 GET        /property-linking/declaration                               controllers.propertyLinking.DeclarationController.show
 POST       /property-linking/declaration                               controllers.propertyLinking.DeclarationController.submit
+
+GET        /challenge/date-notice                  controllers.enquiry.NoticeOfAlterationDateController.onPageLoad(mode: Mode = NormalMode)
+POST       /challenge/date-notice                  controllers.enquiry.NoticeOfAlterationDateController.onSubmit(mode: Mode = NormalMode)
+GET        /challenge/change-date-notice                        controllers.enquiry.NoticeOfAlterationDateController.onPageLoad(mode: Mode = CheckMode)
+POST       /challenge/change-date-notice                        controllers.enquiry.NoticeOfAlterationDateController.onSubmit(mode: Mode = CheckMode)

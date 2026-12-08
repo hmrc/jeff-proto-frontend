@@ -79,6 +79,9 @@ class CheckYourAnswersController @Inject()(
         val responsibleFromDate =
           request.userAnswers.get(ResponsibleFromDatePage)
 
+        val noticeOfAlterationDate =
+          request.userAnswers.get(NoticeOfAlterationDatePage)
+
         val bandReviewReason =
           request.userAnswers.get(BandReviewReasonPage)
 
@@ -97,7 +100,8 @@ class CheckYourAnswersController @Inject()(
             responsibleFromDate = responsibleFromDate,
             bandReviewReason = bandReviewReason,
             expectedCouncilTaxBand = expectedCouncilTaxBand,
-            contactDetails = contactDetails
+            contactDetails = contactDetails,
+            noticeOfAlterationDate = noticeOfAlterationDate
           )
         )
     }
@@ -139,6 +143,9 @@ class CheckYourAnswersController @Inject()(
         val expectedCouncilTaxBand =
           request.userAnswers.get(ExpectedCouncilTaxBandPage)
 
+        val noticeOfAlterationDate =
+          request.userAnswers.get(NoticeOfAlterationDatePage)
+
         logger.info(
           s"""
              |Check Your Answers submission data:
@@ -151,6 +158,7 @@ class CheckYourAnswersController @Inject()(
              |contactDetails=${contactDetails.isDefined}
              |bandReviewReason=${bandReviewReason.isDefined}
              |expectedCouncilTaxBand=${expectedCouncilTaxBand.isDefined}
+             |noticeOfAlterationDate=${noticeOfAlterationDate.isDefined}
              |""".stripMargin
         )
 
@@ -168,9 +176,6 @@ class CheckYourAnswersController @Inject()(
             resolvedResponsiblePeriod <-
               responsiblePeriod
 
-            resolvedResponsibleFromDate <-
-              responsibleFromDate
-
             resolvedContactDetails <-
               contactDetails
 
@@ -186,7 +191,6 @@ class CheckYourAnswersController @Inject()(
             resolvedReviewReason,
             resolvedResponsiblePeriod,
             noticeAlteration,
-            resolvedResponsibleFromDate,
             resolvedContactDetails,
             resolvedBandReviewReason,
             resolvedExpectedCouncilTaxBand
@@ -201,7 +205,6 @@ class CheckYourAnswersController @Inject()(
               resolvedReviewReason,
               resolvedResponsiblePeriod,
               resolvedNoticeAlteration,
-              resolvedResponsibleFromDate,
               resolvedContactDetails,
               resolvedBandReviewReason,
               resolvedExpectedCouncilTaxBand
@@ -316,7 +319,7 @@ class CheckYourAnswersController @Inject()(
                         CouncilTaxPayerContactAddress =
                           Some(contactAddress)
                       ),
-                      capacity = CodeMeaning(
+                      customerCapacity = CodeMeaning(
                         code = Some(""),
                         meaning = Some("")
                       )
@@ -360,7 +363,7 @@ class CheckYourAnswersController @Inject()(
                       unique_statutory_ref = "PO2",
                       alterations =
                         List(
-                          resolvedResponsibleFromDate.toString
+                          responsibleFromDate.orElse(noticeOfAlterationDate).map(_.toString).getOrElse("")
                         )
                     )
                   )
