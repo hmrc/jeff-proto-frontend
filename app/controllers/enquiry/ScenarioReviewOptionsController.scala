@@ -16,25 +16,19 @@
 
 package controllers.enquiry
 
-import controllers.actions.{
-  DataRequiredAction,
-  DataRetrievalAction,
-  IdentifierAction
-}
+import controllers.actions.{DataRequiredAction, DataRetrievalAction, IdentifierAction}
 import forms.mappings.ScenarioReviewOptions
 import pages.ScenarioReviewOptionsPage
 import play.api.i18n.I18nSupport
-import play.api.mvc.{
-  Action,
-  AnyContent,
-  MessagesControllerComponents
-}
+import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.challenge.ScenarioReviewOptionsView
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
+import controllers.deletion.routes as deletionRoutes
+import models.NormalMode
 
 class ScenarioReviewOptionsController @Inject()(
                                                  val controllerComponents: MessagesControllerComponents,
@@ -94,7 +88,7 @@ class ScenarioReviewOptionsController @Inject()(
 
                 case ScenarioReviewOptions.ChangesHaveAffectedProperty =>
                   Redirect(
-                    routes.CheckYourAnswersController.onPageLoad()
+                    deletionRoutes.DeletionOptionsController.onPageLoad(NormalMode)
                   )
               }
           )

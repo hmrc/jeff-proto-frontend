@@ -29,9 +29,10 @@ object DeletionOptions extends Enumerable.Implicits {
   case object Split extends WithName("split") with DeletionOptions
   case object ChangeOfUse extends WithName("changeOfUse") with DeletionOptions
   case object LocalAreaChanges extends WithName("localAreaChanges") with DeletionOptions
+  case object AnotherReason extends WithName("anotherReason") with DeletionOptions
 
   val values: Seq[DeletionOptions] = Seq(
-    Demolished, Split, ChangeOfUse, LocalAreaChanges
+    Demolished, Split, ChangeOfUse, LocalAreaChanges, AnotherReason
   )
 
   def options(implicit messages: Messages): Seq[RadioItem] = values.zipWithIndex.map {

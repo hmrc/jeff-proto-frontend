@@ -30,6 +30,7 @@ import controllers.actions.{DataRequiredAction, DataRetrievalAction, IdentifierA
 import models.*
 import controllers.enquiry as enquiryRoutes
 import models.JeffSummaryListRow.*
+import pages.ScenarioReviewOptionsPage
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.ExecutionContext
@@ -58,23 +59,24 @@ class UploadedEvidenceController @Inject()(uploadProgressTracker: UploadProgress
             val downloadUrlString: String = downloadUrl.toString
             proposalRepo.insertEvidenceDocument(request.userId, evidenceDocument, downloadUrlString, uploadId.value)
             uploadProgressTracker.transferToObjectStore(request.userId, downloadUrl, mimeType, checksum, evidenceDocument, fileReference = Reference(uploadId.value), uploadResult.get, appConfig)
+            val scenarioReviewOption = request.userAnswers.get(ScenarioReviewOptionsPage)
             Ok(uploadedEvidenceView(
               buildSuccessSummaryList(evidenceDocument, downloadUrlString),
               uploadId,
               UploadStatus.UploadedSuccessfully(evidenceDocument, mimeType, downloadUrl, size, checksum),
-              evidenceType))
+              evidenceType,scenarioReviewOption))
           case Some(UploadStatus.InProgress) =>
             Ok(uploadedEvidenceView(
               buildInProgressOrFailedSummaryList("Uploading"),
               uploadId,
               UploadStatus.InProgress,
-              evidenceType))
+              evidenceType, None))
           case Some(UploadStatus.Failed) =>
             Ok(uploadedEvidenceView(
               buildInProgressOrFailedSummaryList("Failed"),
               uploadId,
               UploadStatus.Failed,
-              evidenceType))
+              evidenceType, None))
           case None => BadRequest(s"Upload with id ${uploadId.value} not found")
       }
     }

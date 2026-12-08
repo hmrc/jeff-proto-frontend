@@ -16,19 +16,13 @@
 
 package controllers.enquiry
 
-import controllers.actions.{
-  DataRequiredAction,
-  DataRetrievalAction,
-  IdentifierAction
-}
+import controllers.actions.{DataRequiredAction, DataRetrievalAction, IdentifierAction}
 import forms.mappings.ChallengeContactDetails
+import models.NormalMode
+import navigation.Navigator
 import pages.ChallengeContactDetailsPage
 import play.api.i18n.I18nSupport
-import play.api.mvc.{
-  Action,
-  AnyContent,
-  MessagesControllerComponents
-}
+import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.challenge.ContactDetailsView
@@ -42,7 +36,8 @@ class ContactDetailsController @Inject()(
                                           getData: DataRetrievalAction,
                                           requireData: DataRequiredAction,
                                           sessionRepository: SessionRepository,
-                                          view: ContactDetailsView
+                                          view: ContactDetailsView,
+                                          navigator: Navigator
                                         )(implicit ec: ExecutionContext)
   extends FrontendBaseController
     with I18nSupport {
@@ -85,9 +80,7 @@ class ContactDetailsController @Inject()(
 
                 _ <- sessionRepository.set(updatedAnswers)
 
-              } yield Redirect(
-                routes.CheckYourAnswersController.onPageLoad()
-              )
+              } yield Redirect(navigator.nextPage(ChallengeContactDetailsPage, NormalMode, updatedAnswers))
           )
     }
 }

@@ -632,17 +632,18 @@ deletionOptions.demolished = My property has been demolished, is derelict or is 
 deletionOptions.split = My property has been split into multiple properties or merged into a single larger property
 deletionOptions.changeOfUse = There has been a change of use to my property
 deletionOptions.localAreaChanges = There have been changes to the local area that have affected my property
-deletionOptions.checkYourAnswersLabel = deletionOptions
+deletionOptions.anotherReason = Another reason
+deletionOptions.checkYourAnswersLabel = What has changed?
 deletionOptions.error.required = Select deletionOptions
 deletionOptions.change.hidden = DeletionOptions
 
-deletionReason.title = deletionReason
-deletionReason.heading = Choose which applies to your property
+deletionReason.title = Choose which applies to your property
+deletionReason.heading = Choose which applies to your property 
 deletionReason.derelict = My property is derelict or in a state of disrepair and cannot be lived in
 deletionReason.demolished = My property has been fully demolished
 deletionReason.renovations = My property is having major works or renovations done and cannot be lived in
 deletionReason.partDemolished = Part of the property is demolished
-deletionReason.checkYourAnswersLabel = deletionReason
+deletionReason.checkYourAnswersLabel = Choose which applies to your property
 deletionReason.error.required = Select deletionReason
 deletionReason.change.hidden = DeletionReason
 
@@ -686,12 +687,12 @@ deletionReview.table.decision.value=There are 2 possible outcomes:<ul class="gov
 deletionReview.table.afterDecision.label=After a decision has been made
 deletionReview.table.afterDecision.value=You have 4 months after the date of the decision to appeal to the Valuation Tribunal if you are not satisfied with the outcome.
 
-uninhabitableDetails.title = Choose which applies to you
-uninhabitableDetails.heading = Select the reason why you think the property is unhabitable
+uninhabitableDetails.title = Select the reason why you think the property is unhabitable ?
+uninhabitableDetails.heading = Select the reason why you think the property is unhabitable ?
 uninhabitableDetails.fireDamage = Fire damage
 uninhabitableDetails.floodDamage = Flood damage
 uninhabitableDetails.other = Other
-uninhabitableDetails.checkYourAnswersLabel = unhabitableDetails
+uninhabitableDetails.checkYourAnswersLabel = Why do you think the property cannot be lived in
 uninhabitableDetails.error.required = Select uninhabitable Details
 uninhabitableDetails.change.hidden = UninhabitableDetails
 
@@ -813,3 +814,55 @@ noticeOfAlterationDate.error.required.two = The noticeOfAlterationDate must incl
 noticeOfAlterationDate.error.required = The noticeOfAlterationDate must include {0}
 noticeOfAlterationDate.error.invalid = Enter a real NoticeOfAlterationDate
 noticeOfAlterationDate.change.hidden = NoticeOfAlterationDate
+
+uninhabitablePropertyDate.title = When did the property become derelict or could not be lived in?
+uninhabitablePropertyDate.heading = When did the property become derelict or could not be lived in?
+uninhabitablePropertyDate.hint = This is the earliest date that you were unable to live in it because of the condition of the property.\n\nFor example, if the date was 27 April 2025, enter 27 4 2025.
+uninhabitablePropertyDate.checkYourAnswersLabel = When did the property become derelict or could not be lived in?
+uninhabitablePropertyDate.error.required.all = Enter the uninhabitablePropertyDate
+uninhabitablePropertyDate.error.required.two = The uninhabitablePropertyDate must include {0} and {1}
+uninhabitablePropertyDate.error.required = The uninhabitablePropertyDate must include {0}
+uninhabitablePropertyDate.error.invalid = Enter a real UninhabitablePropertyDate
+uninhabitablePropertyDate.change.hidden = UninhabitablePropertyDate
+
+lastOccupiedDate.title = When did someone last live in the property?
+lastOccupiedDate.heading = When did someone last live in the property?
+lastOccupiedDate.hint = For example, if the date was 27 April 2025, enter 27 4 2025.
+lastOccupiedDate.checkYourAnswersLabel = When was the property last occupied?
+lastOccupiedDate.error.required.all = Enter the lastOccupiedDate
+lastOccupiedDate.error.required.two = The lastOccupiedDate must include {0} and {1}
+lastOccupiedDate.error.required = The lastOccupiedDate must include {0}
+lastOccupiedDate.error.invalid = Enter a real LastOccupiedDate
+lastOccupiedDate.change.hidden = LastOccupiedDate
+
+derelictUninhabitableDetailsPlan.title = What do you plan to do with the property?
+derelictUninhabitableDetailsPlan.heading = What do you plan to do with the property?
+derelictUninhabitableDetailsPlan.hint = For example, tell us if you are you going to demolish, renovate or rebuild the property.
+derelictUninhabitableDetailsPlan.checkYourAnswersLabel = What do you plan to do with the property
+derelictUninhabitableDetailsPlan.error.required = Enter derelictUninhabitableDetailsPlan
+derelictUninhabitableDetailsPlan.error.length = DerelictUninhabitableDetailsPlan must be 256 characters or less
+derelictUninhabitableDetailsPlan.change.hidden = DerelictUninhabitableDetailsPlan
+
+detailsPlanPlanningApplication.title = Have you made any planning applications for the property? (optional)
+detailsPlanPlanningApplication.heading = Have you made any planning applications for the property? (optional)
+detailsPlanPlanningApplication.checkYourAnswersLabel = Have you made an planning applications for the property?
+detailsPlanPlanningApplication.hint = For example, tell us about any applications including planning reference numbers you have received from your local council.
+detailsPlanPlanningApplication.error.required = Enter detailsPlanPlanningApplication
+detailsPlanPlanningApplication.error.length = DetailsPlanPlanningApplication must be 256 characters or less
+detailsPlanPlanningApplication.change.hidden = DetailsPlanPlanningApplication
+
+propertyHabitable.title = What do you need to do to make the property habitable? (optional)
+propertyHabitable.heading = What do you need to do to make the property habitable? (optional)
+propertyHabitable.checkYourAnswersLabel = What do you need to do to make the property habitable?
+propertyHabitable.hint = For example, tell us about any major work you will have to do so the property can be lived in again.
+propertyHabitable.error.required = Enter propertyHabitable
+propertyHabitable.error.length = PropertyHabitable must be 256 characters or less
+propertyHabitable.change.hidden = PropertyHabitable
+
+otherDetails.title = Tell us about your derelict property and why it cannot be lived in
+otherDetails.heading = Tell us about your derelict property and why it cannot be lived in
+otherDetails.checkYourAnswersLabel = Tell us about your derelict property and why it cannot be lived in
+otherDetails.hint= This will help us make a decision on your request to delete your property’s Council Tax band.
+otherDetails.error.required = Enter otherDetails
+otherDetails.error.length = OtherDetails must be 256 characters or less
+otherDetails.change.hidden = OtherDetails

@@ -282,42 +282,27 @@ class CheckYourAnswersController @Inject()(
                   ProductContext(
                     person = Person(
                       communications = Communications(
-                        forenames =
-                          Some(
-                            resolvedContactDetails.firstName
-                          ),
-                        surname =
-                          Some(
-                            resolvedContactDetails.lastName
-                          ),
-                        email =
-                          Some(
-                            resolvedContactDetails.emailAddress
-                          ),
-                        telephone_number =
-                          Some(
-                            resolvedContactDetails.telephoneNumber
-                          ),
-                        CouncilTaxPayerFirstName =
-                          Some(
-                            resolvedContactDetails.firstName
-                          ),
-                        CouncilTaxPayerLastName =
-                          Some(
-                            resolvedContactDetails.lastName
-                          ),
-                        CouncilTaxPayerEmail =
-                          Some(
-                            resolvedContactDetails.emailAddress
-                          ),
-                        CouncilTaxPayerNumber =
-                          Some(
-                            resolvedContactDetails.telephoneNumber
-                          ),
-                        CouncilTaxPayerContactPreference =
-                          Some(contactPreferences),
-                        CouncilTaxPayerContactAddress =
-                          Some(contactAddress)
+                        repCapacity = CodeMeaning(
+                          code = Some(""),
+                          meaning = Some("")
+                        ),
+                        repFirstName = Some(resolvedContactDetails.firstName),
+                        repLastName = Some(resolvedContactDetails.lastName),
+                        repEmail = Some(resolvedContactDetails.emailAddress),
+                        repTelephoneNumber = Some(resolvedContactDetails.telephoneNumber),
+                        repContactPreference = Some(contactPreferences),
+                        repContactAddress = Some(contactAddress),
+
+                        taxPayerCapacity = CodeMeaning(
+                          code = Some(""),
+                          meaning = Some("")
+                        ),
+                        taxPayerFirstName = Some(resolvedContactDetails.firstName),
+                        taxPayerLastName = Some(resolvedContactDetails.lastName),
+                        taxPayerEmail = Some(resolvedContactDetails.emailAddress),
+                        taxPayerTelephoneNumber = Some(resolvedContactDetails.telephoneNumber),
+                        taxPayerContactPreference = Some(contactPreferences),
+                        taxPayerContactAddress = Some(contactAddress)
                       ),
                       customerCapacity = CodeMeaning(
                         code = Some(""),
@@ -354,17 +339,18 @@ class CheckYourAnswersController @Inject()(
                   List(
                     Proposition(
                       unique_statutory_ref = "PO1",
-                      alterations =
-                        List(
-                          resolvedExpectedCouncilTaxBand
-                        )
+                      alterations = List(
+                        resolvedExpectedCouncilTaxBand
+                      )
                     ),
                     Proposition(
                       unique_statutory_ref = "PO2",
-                      alterations =
-                        List(
-                          responsibleFromDate.orElse(noticeOfAlterationDate).map(_.toString).getOrElse("")
-                        )
+                      alterations = List(
+                        responsibleFromDate
+                          .orElse(noticeOfAlterationDate)
+                          .map(_.toString)
+                          .getOrElse("")
+                      )
                     )
                   )
                 )

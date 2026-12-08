@@ -16,19 +16,24 @@
 
 package models.enquiry.product.person
 
+import models.dashboard.CodeMeaning
 import play.api.libs.json.{Json, OFormat}
 
 case class Communications(
-                           forenames:                Option[String],
-                           surname:                  Option[String],
-                           email:                    Option[String],
-                           telephone_number:         Option[String],
-                           CouncilTaxPayerFirstName: Option[String],
-                           CouncilTaxPayerLastName:  Option[String],
-                           CouncilTaxPayerEmail:     Option[String],
-                           CouncilTaxPayerNumber:    Option[String],
-                           CouncilTaxPayerContactPreference: Option[String],
-                           CouncilTaxPayerContactAddress: Option[String],
+                           repCapacity: CodeMeaning,
+                           repFirstName: Option[String],
+                           repLastName: Option[String],
+                           repEmail: Option[String],
+                           repTelephoneNumber: Option[String],
+                           repContactPreference: Option[String],
+                           repContactAddress: Option[String],
+                           taxPayerCapacity: CodeMeaning,
+                           taxPayerFirstName: Option[String],
+                           taxPayerLastName: Option[String],
+                           taxPayerEmail: Option[String],
+                           taxPayerTelephoneNumber: Option[String],
+                           taxPayerContactPreference: Option[String],
+                           taxPayerContactAddress: Option[String],
                          )
 
 object Communications{

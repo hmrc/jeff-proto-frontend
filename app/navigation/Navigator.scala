@@ -23,9 +23,10 @@ import controllers.registration.routes as registrationRoutes
 import controllers.dashboard.routes as dashboardRoutes
 import controllers.enquiry.routes as enquiryRoutes
 import controllers.deletion.routes as deletionRoutes
+import forms.mappings.ScenarioReviewOptions
 import pages.*
 import models.*
-import models.deletion.{DeletionOptions, DeletionReason, DeletionReview}
+import models.deletion.{DeletionOptions, DeletionReason, DeletionReview, UninhabitableDetails}
 
 @Singleton
 class Navigator @Inject()() {
@@ -44,9 +45,15 @@ class Navigator @Inject()() {
     case PropertyDetailsPage => _ => routes.SelfCertController.onPageLoad(NormalMode)
     case BandReviewReasonPage => _ => enquiryRoutes.DocumentsToUploadController.onPageLoad(NormalMode)
     case SelfCertPage => userAnswers => if(userAnswers.get(SelfCertPage).get.value.matches("NO") ) routes.NoLiableController.onPageLoad() else enquiryRoutes.BandReviewController.onPageLoad()
-    case ChallengeContactDetailsPage => _ => enquiryRoutes.CheckYourAnswersController.onPageLoad()
+    case ChallengeContactDetailsPage => userAnswers => contactDetailRoutes(userAnswers)
+    case UninhabitablePropertyDatePage => _ => deletionRoutes.LastOccupiedDateController.onPageLoad(NormalMode)
+    case LastOccupiedDatePage => _ => deletionRoutes.DerelictUninhabitableDetailsPlanController.onPageLoad(NormalMode)
+    case DerelictUninhabitableDetailsPlanPage => _ => deletionRoutes.PropertyHabitableController.onPageLoad(NormalMode)
+    case PropertyHabitablePage => _ => deletionRoutes.DetailsPlanPlanningApplicationController.onPageLoad(NormalMode)
+    case DetailsPlanPlanningApplicationPage => _ => enquiryRoutes.DocumentsToUploadController.onPageLoad(NormalMode)
     case DeletionOptionsPage => userAnswers => deletionOptionsRoute(userAnswers)
     case DeletionReasonPage => userAnswers => deletionReasonRoute(userAnswers)
+    case UninhabitableDetailsPage => userAnswers => deletionDetailRoutes(userAnswers)
     case NoticeOfAlterationDatePage => userAnswers => enquiryRoutes.BandReviewReasonController.onPageLoad(NormalMode)
     case FormalReviewPage => userAnswers => if (userAnswers.get(ScenarioResponsiblePage).contains("moreThanSixMonths")) enquiryRoutes.NoticeOfAlterationDateController.onPageLoad(NormalMode)  else enquiryRoutes.ResponsibleFromDateController.onPageLoad(NormalMode)
     case _ => _ => routes.IndexController.onPageLoad()
@@ -86,5 +93,21 @@ class Navigator @Inject()() {
         deletionRoutes.DeletionReviewController.onPageLoad(DeletionReview.Uninhabitable.toString)
       case _ =>
         routes.IndexController.onPageLoad()
+    }
+
+  private def deletionDetailRoutes(userAnswers: UserAnswers): Call =
+    userAnswers.get(UninhabitableDetailsPage) match {
+      case Some(UninhabitableDetails.Other) =>
+        deletionRoutes.OtherDetailsController.onPageLoad(NormalMode)
+      case _ =>
+        deletionRoutes.UninhabitablePropertyDateController.onPageLoad(NormalMode)
+    }
+
+  private def contactDetailRoutes(userAnswers: UserAnswers): Call =
+    userAnswers.get(ScenarioReviewOptionsPage) match {
+      case Some(ScenarioReviewOptions.ChangesHaveAffectedProperty) =>
+        deletionRoutes.CheckYourAnswersController.onPageLoad()
+      case _ =>
+        enquiryRoutes.CheckYourAnswersController.onPageLoad()
     }
 }
